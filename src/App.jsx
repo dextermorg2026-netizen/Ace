@@ -11,7 +11,7 @@ const TIME_SLOTS = [
 
 function App() {
   const [showWelcome, setShowWelcome] = useState(true);
-  const [currentUser, setCurrentUser] = useState('person1'); // 'person1' = Ms Dahmer, 'person2' = Sicario
+  const [currentUser, setCurrentUser] = useState('person1'); // 'person1' = Dexter, 'person2' = Sicario
   const [currentDate, setCurrentDate] = useState(new Date());
   const [logs, setLogs] = useState({ '12pm': [], '6pm': [], '11pm': [] });
   const [newPoints, setNewPoints] = useState({ '12pm': '', '6pm': '', '11pm': '' });
@@ -19,7 +19,7 @@ function App() {
   const [dbError, setDbError] = useState(false);
 
   const dateKey = format(currentDate, 'yyyy-MM-dd');
-  const userDisplayName = currentUser === 'person1' ? 'Dahmer' : 'Sicario';
+  const userDisplayName = currentUser === 'person1' ? 'Dexter' : 'Sicario';
 
   useEffect(() => {
     if (showWelcome) return;
@@ -56,16 +56,16 @@ function App() {
     e.preventDefault();
     const pointText = newPoints[slotId].trim();
     if (!pointText) return;
-    
+
     setLogs(prev => ({ ...prev, [slotId]: [...prev[slotId], pointText] }));
     setNewPoints(prev => ({ ...prev, [slotId]: '' }));
     setSaveStatuses(prev => ({ ...prev, [slotId]: 'unsaved' }));
   };
 
   const handleRemovePoint = (slotId, indexToRemove) => {
-    setLogs(prev => ({ 
-      ...prev, 
-      [slotId]: prev[slotId].filter((_, i) => i !== indexToRemove) 
+    setLogs(prev => ({
+      ...prev,
+      [slotId]: prev[slotId].filter((_, i) => i !== indexToRemove)
     }));
     setSaveStatuses(prev => ({ ...prev, [slotId]: 'unsaved' }));
   };
@@ -99,16 +99,16 @@ function App() {
             <p className="text-on-surface-variant font-body-md">Select your profile to continue to the activity dashboard.</p>
           </div>
           <div className="grid grid-cols-1 gap-md">
-            <button 
+            <button
               onClick={() => { setCurrentUser('person1'); setShowWelcome(false); }}
               className="flex items-center p-md bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/10 rounded-xl transition-all group"
             >
               <div className="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary font-headline-md mr-md group-hover:scale-110 transition-transform">D</div>
               <div className="text-left">
-                <div className="font-headline-md text-on-surface">Dahmer</div>
+                <div className="font-headline-md text-on-surface">Dexter</div>
               </div>
             </button>
-            <button 
+            <button
               onClick={() => { setCurrentUser('person2'); setShowWelcome(false); }}
               className="flex items-center p-md bg-surface-container-high hover:bg-surface-container-highest border border-outline-variant/10 rounded-xl transition-all group"
             >
@@ -145,13 +145,13 @@ function App() {
           </div>
           <div className="flex items-center gap-4 md:gap-lg">
             <div className="flex bg-surface-container-highest rounded-full p-1 border border-outline-variant/10">
-              <button 
+              <button
                 onClick={() => setCurrentUser('person1')}
                 className={`px-4 md:px-md py-1.5 rounded-full font-label-md text-label-md transition-all whitespace-nowrap ${currentUser === 'person1' ? 'bg-primary text-on-primary shadow-lg' : 'text-on-surface-variant hover:text-on-surface'}`}
               >
-                Dahmer
+                Dexter
               </button>
-              <button 
+              <button
                 onClick={() => setCurrentUser('person2')}
                 className={`px-4 md:px-md py-1.5 rounded-full font-label-md text-label-md transition-all whitespace-nowrap ${currentUser === 'person2' ? 'bg-primary text-on-primary shadow-lg' : 'text-on-surface-variant hover:text-on-surface'}`}
               >
@@ -176,7 +176,7 @@ function App() {
                 const status = saveStatuses[slot.id];
                 const isSaved = status === 'saved';
                 const isSaving = status === 'saving';
-                
+
                 return (
                   <div key={slot.id} className="bg-surface-container-low border border-outline-variant/10 rounded-xl p-4 md:p-md shadow-sm relative overflow-hidden group">
                     <div className={`absolute top-0 left-0 w-1 h-full ${slot.color}`}></div>
@@ -199,7 +199,7 @@ function App() {
                             <li key={index} className="flex items-start gap-sm group">
                               <span className="material-symbols-outlined text-primary text-[18px] mt-0.5 shrink-0">play_arrow</span>
                               <span className="flex-1 break-words leading-tight">{point}</span>
-                              <button 
+                              <button
                                 onClick={() => handleRemovePoint(slot.id, index)}
                                 className="opacity-0 group-hover:opacity-100 text-error hover:bg-error/10 p-1 rounded transition-all shrink-0"
                               >
@@ -212,14 +212,14 @@ function App() {
                         )}
                       </ul>
                       <form onSubmit={(e) => handleAddPoint(slot.id, e)} className="flex gap-sm">
-                        <input 
+                        <input
                           type="text"
                           value={newPoints[slot.id]}
                           onChange={(e) => handleNewPointChange(slot.id, e.target.value)}
                           placeholder="Add an activity point..."
                           className="flex-1 bg-surface border border-outline-variant/20 rounded-lg px-sm py-2 text-sm focus:ring-1 focus:ring-primary focus:border-primary outline-none"
                         />
-                        <button 
+                        <button
                           type="submit"
                           disabled={!newPoints[slot.id].trim()}
                           className="bg-primary text-on-primary px-4 py-2 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed hover:opacity-90 font-bold transition-all flex items-center justify-center"
@@ -229,7 +229,7 @@ function App() {
                       </form>
                     </div>
                     <div className="mt-md flex justify-end">
-                      <button 
+                      <button
                         onClick={() => saveLog(slot.id)}
                         disabled={isSaved || isSaving}
                         className={`${isSaved ? 'bg-surface-variant text-on-surface-variant opacity-50 cursor-not-allowed' : `${slot.color} ${slot.textOn} shadow-lg ${slot.shadow} hover:opacity-90 active:scale-95`} px-lg py-sm rounded-lg font-label-md text-label-md font-bold transition-all`}
@@ -252,7 +252,7 @@ function App() {
               <h4 className="font-headline-md text-headline-md text-on-surface">Browse Dates</h4>
               <p className="font-label-md text-label-md text-on-surface-variant">Navigate history logs</p>
             </div>
-            
+
             {/* Calendar Widget */}
             <div className="bg-surface-container-highest/30 rounded-xl p-md border border-outline-variant/10">
               <div className="flex items-center justify-between mb-md">
@@ -262,22 +262,22 @@ function App() {
                   <button onClick={() => setCurrentDate(prev => addDays(prev, 1))} className="material-symbols-outlined text-sm text-on-surface-variant hover:text-primary p-1 rounded-full hover:bg-surface-variant">chevron_right</button>
                 </div>
               </div>
-              
+
               <div className="grid grid-cols-7 gap-y-sm text-center">
                 {['S', 'M', 'T', 'W', 'T', 'F', 'S'].map((d, i) => (
                   <div key={i} className="text-[10px] font-bold text-on-surface-variant uppercase">{d}</div>
                 ))}
-                
+
                 {/* Pad start of month */}
                 {Array.from({ length: daysInMonth[0].getDay() }).map((_, i) => (
                   <div key={`pad-${i}`} className="p-1"></div>
                 ))}
-                
+
                 {daysInMonth.map((day, i) => {
                   const isSelected = isSameDay(day, currentDate);
                   return (
-                    <div 
-                      key={i} 
+                    <div
+                      key={i}
                       onClick={() => setCurrentDate(day)}
                       className={`p-1 text-label-md rounded-full cursor-pointer transition-all ${isSelected ? 'bg-primary text-on-primary font-bold shadow-md' : 'text-on-surface hover:bg-primary/10'}`}
                     >
