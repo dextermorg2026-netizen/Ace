@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #e11d48; /* Rose 600 */
+  --color-primary-container: #ffe4e6; /* Rose 50 */
+  --color-surface-tint: #e11d48;
+  --color-primary-fixed-dim: #f43f5e; /* Rose 500 */
+  --color-secondary: #f43f5e; /* Rose 500 */
+  --color-primary-fixed: #ffe4e6;
+  --color-inverse-surface: #1e293b; /* Slate 800 */
+  --color-on-tertiary-fixed: #4c0519;
+  --color-tertiary: #fb7185; /* Rose 400 */
+  --color-on-error: #ffffff;
+  --color-surface-bright: #ffffff;
+  --color-on-background: #0f172a; /* Slate 900 */
+  --color-on-primary-container: #881337; /* Rose 900 */
+  --color-inverse-primary: #fb7185;
+  --color-secondary-fixed-dim: #fb7185;
+  --color-surface-dim: #f1f5f9; /* Slate 100 */
+  --color-surface-container-low: #f8fafc; /* Slate 50 */
+  --color-surface-container-lowest: #ffffff;
+  --color-background: #f8fafc;
+  --color-outline: #94a3b8; /* Slate 400 */
+  --color-secondary-fixed: #ffe4e6;
+  --color-inverse-on-surface: #f8fafc;
+  --color-on-secondary: #ffffff;
+  --color-on-primary: #ffffff;
+  --color-on-surface-variant: #64748b; /* Slate 500 */
+  --color-on-tertiary: #ffffff;
+  --color-on-error-container: #410002;
+  --color-surface-container: #f1f5f9; /* Slate 100 */
+  --color-surface-container-high: #e2e8f0; /* Slate 200 */
+  --color-surface-container-highest: #cbd5e1; /* Slate 300 */
+  --color-on-primary-fixed-variant: #9f1239;
+  --color-on-tertiary-container: #881337;
+  --color-on-primary-fixed: #4c0519;
+  --color-error-container: #ffdad6;
+  --color-tertiary-container: #ffe4e6;
+  --color-on-secondary-fixed-variant: #9f1239;
+  --color-tertiary-fixed: #ffe4e6;
+  --color-tertiary-fixed-dim: #fb7185;
+  --color-outline-variant: #cbd5e1; /* Slate 300 */
+  --color-on-secondary-fixed: #4c0519;
+  --color-on-tertiary-fixed-variant: #9f1239;
+  --color-on-secondary-container: #881337;
+  --color-secondary-container: #ffe4e6;
+  --color-error: #ba1a1a;
+  --color-on-surface: #0f172a; /* Slate 900 */
+  --color-surface-variant: #e2e8f0; /* Slate 200 */
+  --color-surface: #ffffff;
+  
+  --spacing-xl: 80px;
+  --spacing-margin: 32px;
+  --spacing-xs: 4px;
+  --spacing-md: 24px;
+  --spacing-sm: 12px;
+  --spacing-base: 8px;
+  --spacing-gutter: 24px;
+  --spacing-lg: 48px;
+
+  --radius-DEFAULT: 0.25rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-full: 9999px;
+
+  --font-headline-xl: Manrope, sans-serif;
+  --font-label-md: Manrope, sans-serif;
+  --font-headline-md: Manrope, sans-serif;
+  --font-body-lg: Manrope, sans-serif;
+  --font-body-md: Manrope, sans-serif;
+  --font-headline-lg: Manrope, sans-serif;
+  --font-body-sm: Manrope, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-body-md;
+  }
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-outline-variant rounded-full opacity-30;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  @apply opacity-50;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}

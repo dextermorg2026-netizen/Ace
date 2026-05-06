@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: #0a141d;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "primary-container": "#50d2c6",
+                      "surface-variant": "#2c363f",
+                      "error": "#ffb4ab",
+                      "on-surface": "#d9e4f0",
+                      "surface-tint": "#59dace",
+                      "surface": "#0a141d",
+                      "surface-container-high": "#212b34",
+                      "surface-container-highest": "#2c363f",
+                      "primary-fixed-dim": "#59dace",
+                      "secondary": "#ffb2be",
+                      "primary-fixed": "#79f7ea",
+                      "inverse-surface": "#d9e4f0",
+                      "on-tertiary-fixed": "#022100",
+                      "tertiary": "#bce6ab",
+                      "on-error": "#690005",
+                      "surface-bright": "#303a44",
+                      "on-background": "#d9e4f0",
+                      "on-primary-container": "#005751",
+                      "inverse-primary": "#006a63",
+                      "secondary-fixed-dim": "#ffb2be",
+                      "surface-dim": "#0a141d",
+                      "surface-container-low": "#131d25",
+                      "surface-container-lowest": "#050f18",
+                      "background": "#0a141d",
+                      "outline": "#869491",
+                      "secondary-fixed": "#ffd9de",
+                      "inverse-on-surface": "#27313b",
+                      "on-secondary": "#591a2a",
+                      "on-primary": "#003733",
+                      "on-surface-variant": "#bbc9c7",
+                      "on-tertiary": "#15380e",
+                      "on-error-container": "#ffdad6",
+                      "surface-container": "#17212a",
+                      "on-primary-fixed-variant": "#00504a",
+                      "on-tertiary-container": "#325628",
+                      "on-primary-fixed": "#00201d",
+                      "error-container": "#93000a",
+                      "tertiary-container": "#a1ca91",
+                      "on-secondary-fixed-variant": "#753040",
+                      "tertiary-fixed": "#c4eeb2",
+                      "tertiary-fixed-dim": "#a8d298",
+                      "outline-variant": "#3c4947",
+                      "on-secondary-fixed": "#3d0416",
+                      "on-tertiary-fixed-variant": "#2c4f22",
+                      "on-secondary-container": "#fb9eaf",
+                      "secondary-container": "#783242",
+                      "primary": "#70efe2"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xl": "80px",
+                      "margin": "32px",
+                      "xs": "4px",
+                      "md": "24px",
+                      "sm": "12px",
+                      "base": "8px",
+                      "gutter": "24px",
+                      "lg": "48px"
+              },
+              "fontFamily": {
+                      "headline-xl": ["Manrope"],
+                      "label-md": ["Manrope"],
+                      "headline-md": ["Manrope"],
+                      "body-lg": ["Manrope"],
+                      "body-md": ["Manrope"],
+                      "headline-lg": ["Manrope"],
+                      "body-sm": ["Manrope"]
+              },
+              "fontSize": {
+                      "headline-xl": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen overflow-hidden">
+<!-- SideNavBar -->
+<aside class="flex flex-col h-screen py-md space-y-base bg-surface-container dark:bg-surface-container docked left-0 h-full w-64 shadow-sm dark:shadow-none shrink-0 border-r border-outline-variant/10">
+<div class="px-margin mb-lg">
+<h1 class="font-headline-sm text-headline-sm text-primary font-bold">ActivityLog</h1>
+<p class="font-label-md text-label-md text-on-surface-variant opacity-70">Technical Monitoring</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center px-margin py-base text-primary font-bold border-r-4 border-primary bg-primary/5 Active: scale-95 transition-transform font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined mr-sm" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center px-margin py-base text-on-surface-variant font-medium hover:bg-surface-variant/50 hover:text-primary transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined mr-sm" data-icon="history">history</span>
+                History
+            </a>
+<a class="flex items-center px-margin py-base text-on-surface-variant font-medium hover:bg-surface-variant/50 hover:text-primary transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined mr-sm" data-icon="insights">insights</span>
+                Insights
+            </a>
+<a class="flex items-center px-margin py-base text-on-surface-variant font-medium hover:bg-surface-variant/50 hover:text-primary transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined mr-sm" data-icon="person">person</span>
+                Profile
+            </a>
+</nav>
+<div class="px-margin pt-md">
+<div class="bg-surface-container-high rounded-xl p-sm flex items-center gap-sm">
+<div class="w-10 h-10 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="shield">shield</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Pro Account</p>
+<p class="text-[10px] text-on-surface-variant">Active Status</p>
+</div>
+</div>
+</div>
+</aside>
+<div class="flex-1 flex flex-col h-screen overflow-hidden">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full px-margin h-16 bg-surface-container-low dark:bg-surface-container-low docked full-width top-0 flat no shadows z-10 shrink-0">
+<div class="flex items-center gap-md">
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary">LogTech</span>
+<div class="h-6 w-px bg-outline-variant/20 mx-sm"></div>
+<div class="flex items-center gap-base bg-surface-container-highest/50 px-sm py-xs rounded-full">
+<span class="material-symbols-outlined text-primary text-sm" data-icon="calendar_today">calendar_today</span>
+<span class="font-label-md text-label-md text-on-surface">Oct 24, 2023</span>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex bg-surface-container-highest rounded-full p-1 border border-outline-variant/10">
+<button class="px-md py-1.5 rounded-full bg-primary text-on-primary font-label-md text-label-md shadow-lg transition-all">Person 1</button>
+<button class="px-md py-1.5 rounded-full text-on-surface-variant hover:text-on-surface font-label-md text-label-md transition-all">Person 2</button>
+</div>
+<div class="flex items-center gap-md text-on-surface-variant">
+<button class="material-symbols-outlined hover:text-primary transition-colors" data-icon="swap_horiz">swap_horiz</button>
+<button class="material-symbols-outlined hover:text-primary transition-colors" data-icon="settings">settings</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-primary/30">
+<img class="w-full h-full object-cover" data-alt="Close-up professional portrait of a tech executive in a dark modern office setting. The lighting is low-key with subtle teal rim lights accentuating the silhouette against a background of blurred server racks. The overall aesthetic is clean, minimalist, and high-end, mirroring the dark tech UI palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUdUQ0uM17pfmqoXtHaKF24IuRliQ4Ian-2LEQvP5iHh5uos8DabM0HvPbIVARZvk7oquO6c4ZFaeOBDSzaQH_KxnLD-JdD1U0Tt9v-16iNjOQiC88FgV5ehP65ge9EWLyFFtgCPIeOE2lZWjyObnCaMSOrSCz99RuPG-DYODQH0K4tUtXLPPhhQGEruavZQ2CTEIpSnwWiY8e5okdGIPhIUlErcd2dGOv4m254xoc-XxbCpM7IqFY7ILFqrtGNECD2Qpl3j4d7_A"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Dashboard Area -->
+<main class="flex-1 flex overflow-hidden">
+<!-- Feed Content -->
+<div class="flex-1 overflow-y-auto p-margin space-y-lg custom-scrollbar">
+<section class="grid grid-cols-1 gap-lg">
+<!-- Morning/Noon Card -->
+<div class="bg-surface-container-low border border-outline-variant/10 rounded-xl p-md shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary"></div>
+<div class="flex justify-between items-start mb-md">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">12 PM (Noon)</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Mid-day system sync and architectural review</p>
+</div>
+<div class="flex items-center gap-sm">
+<span class="flex items-center gap-xs font-label-md text-label-md text-tertiary">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+                                    Saved
+                                </span>
+</div>
+</div>
+<textarea class="w-full h-32 bg-surface-container-lowest border border-outline-variant/20 rounded-lg p-md text-on-surface font-body-md focus:ring-1 focus:ring-primary focus:border-primary transition-all resize-none placeholder:text-on-surface-variant/30" placeholder="Summarize your afternoon development progress..."></textarea>
+<div class="mt-md flex justify-end">
+<button class="bg-primary text-on-primary px-lg py-sm rounded-lg font-label-md text-label-md font-bold hover:opacity-90 active:scale-95 transition-all shadow-lg shadow-primary/10">Save</button>
+</div>
+</div>
+<!-- Evening Card -->
+<div class="bg-surface-container-low border border-outline-variant/10 rounded-xl p-md shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1 h-full bg-secondary"></div>
+<div class="flex justify-between items-start mb-md">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">6 PM (Evening)</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">End of shift technical handover and sprint updates</p>
+</div>
+<div class="flex items-center gap-sm">
+<span class="flex items-center gap-xs font-label-md text-label-md text-on-surface-variant animate-pulse">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+                                    Saving...
+                                </span>
+</div>
+</div>
+<textarea class="w-full h-32 bg-surface-container-lowest border border-outline-variant/20 rounded-lg p-md text-on-surface font-body-md focus:ring-1 focus:ring-primary focus:border-primary transition-all resize-none placeholder:text-on-surface-variant/30" placeholder="Detail the evening code deployments and bug resolutions..."></textarea>
+<div class="mt-md flex justify-end">
+<button class="bg-secondary text-on-secondary px-lg py-sm rounded-lg font-label-md text-label-md font-bold hover:opacity-90 active:scale-95 transition-all shadow-lg shadow-secondary/10">Save</button>
+</div>
+</div>
+<!-- Night Card -->
+<div class="bg-surface-container-low border border-outline-variant/10 rounded-xl p-md shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary-container"></div>
+<div class="flex justify-between items-start mb-md">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">11 PM (Night)</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Late night monitoring and automated maintenance logs</p>
+</div>
+<div class="flex items-center gap-sm">
+<span class="flex items-center gap-xs font-label-md text-label-md text-on-surface-variant opacity-40">
+<span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+                                    Idle
+                                </span>
+</div>
+</div>
+<textarea class="w-full h-32 bg-surface-container-lowest border border-outline-variant/20 rounded-lg p-md text-on-surface font-body-md focus:ring-1 focus:ring-primary focus:border-primary transition-all resize-none placeholder:text-on-surface-variant/30" placeholder="Final observations and overnight system expectations..."></textarea>
+<div class="mt-md flex justify-end">
+<button class="bg-surface-variant text-on-surface-variant px-lg py-sm rounded-lg font-label-md text-label-md font-bold hover:bg-primary hover:text-on-primary active:scale-95 transition-all border border-outline-variant/30">Save</button>
+</div>
+</div>
+</section>
+<!-- Weekly Velocity Chart Section -->
+<section class="bg-surface-container-low border border-outline-variant/10 rounded-xl p-md">
+<div class="flex items-center justify-between mb-lg">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Weekly Velocity</h3>
+<p class="font-label-md text-label-md text-on-surface-variant">Technical throughput trend across the last 7 days</p>
+</div>
+<div class="flex items-center gap-base">
+<span class="font-label-md text-label-md text-primary">+12.4%</span>
+<span class="material-symbols-outlined text-primary text-sm" data-icon="trending_up">trending_up</span>
+</div>
+</div>
+<div class="h-48 w-full flex items-end justify-between gap-2 px-sm">
+<!-- Bar chart items -->
+<div class="w-full bg-surface-container-highest rounded-t-lg relative group h-[40%]">
+<div class="absolute bottom-0 w-full bg-primary/40 rounded-t-lg transition-all h-full group-hover:bg-primary/60"></div>
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 font-label-md text-label-md text-on-surface-variant opacity-50">Mon</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-t-lg relative group h-[65%]">
+<div class="absolute bottom-0 w-full bg-primary/40 rounded-t-lg transition-all h-full group-hover:bg-primary/60"></div>
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 font-label-md text-label-md text-on-surface-variant opacity-50">Tue</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-t-lg relative group h-[45%]">
+<div class="absolute bottom-0 w-full bg-primary/40 rounded-t-lg transition-all h-full group-hover:bg-primary/60"></div>
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 font-label-md text-label-md text-on-surface-variant opacity-50">Wed</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-t-lg relative group h-[85%]">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-lg transition-all h-full group-hover:brightness-110"></div>
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 font-label-md text-label-md text-primary">Thu</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-t-lg relative group h-[60%]">
+<div class="absolute bottom-0 w-full bg-primary/40 rounded-t-lg transition-all h-full group-hover:bg-primary/60"></div>
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 font-label-md text-label-md text-on-surface-variant opacity-50">Fri</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-t-lg relative group h-[30%]">
+<div class="absolute bottom-0 w-full bg-primary/40 rounded-t-lg transition-all h-full group-hover:bg-primary/60"></div>
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 font-label-md text-label-md text-on-surface-variant opacity-50">Sat</span>
+</div>
+<div class="w-full bg-surface-container-highest rounded-t-lg relative group h-[20%]">
+<div class="absolute bottom-0 w-full bg-primary/40 rounded-t-lg transition-all h-full group-hover:bg-primary/60"></div>
+<span class="absolute -bottom-6 left-1/2 -translate-x-1/2 font-label-md text-label-md text-on-surface-variant opacity-50">Sun</span>
+</div>
+</div>
+</section>
+<div class="pb-xl"></div>
+</div>
+<!-- Calendar Section -->
+<aside class="w-80 bg-surface-container-low border-l border-outline-variant/10 p-margin hidden xl:flex flex-col gap-lg">
+<div class="space-y-base">
+<h4 class="font-headline-md text-headline-md text-on-surface">Browse Dates</h4>
+<p class="font-label-md text-label-md text-on-surface-variant">Navigate history logs</p>
+</div>
+<!-- Calendar Widget -->
+<div class="bg-surface-container-highest/30 rounded-xl p-md border border-outline-variant/10">
+<div class="flex items-center justify-between mb-md">
+<span class="font-label-md text-label-md text-on-surface">October 2023</span>
+<div class="flex gap-xs">
+<button class="material-symbols-outlined text-sm text-on-surface-variant hover:text-primary" data-icon="chevron_left">chevron_left</button>
+<button class="material-symbols-outlined text-sm text-on-surface-variant hover:text-primary" data-icon="chevron_right">chevron_right</button>
+</div>
+</div>
+<div class="grid grid-cols-7 gap-y-sm text-center">
+<div class="text-[10px] font-bold text-on-surface-variant uppercase">S</div>
+<div class="text-[10px] font-bold text-on-surface-variant uppercase">M</div>
+<div class="text-[10px] font-bold text-on-surface-variant uppercase">T</div>
+<div class="text-[10px] font-bold text-on-surface-variant uppercase">W</div>
+<div class="text-[10px] font-bold text-on-surface-variant uppercase">T</div>
+<div class="text-[10px] font-bold text-on-surface-variant uppercase">F</div>
+<div class="text-[10px] font-bold text-on-surface-variant uppercase">S</div>
+<!-- Calendar Days -->
+<div class="p-1 text-on-surface-variant/30 text-label-md">24</div>
+<div class="p-1 text-on-surface-variant/30 text-label-md">25</div>
+<div class="p-1 text-on-surface-variant/30 text-label-md">26</div>
+<div class="p-1 text-on-surface-variant/30 text-label-md">27</div>
+<div class="p-1 text-on-surface-variant/30 text-label-md">28</div>
+<div class="p-1 text-on-surface-variant/30 text-label-md">29</div>
+<div class="p-1 text-on-surface-variant/30 text-label-md">30</div>
+<div class="p-1 text-on-surface text-label-md hover:bg-primary/10 rounded-full cursor-pointer">1</div>
+<div class="p-1 text-on-surface text-label-md hover:bg-primary/10 rounded-full cursor-pointer">2</div>
+<div class="p-1 text-on-surface text-label-md hover:bg-primary/10 rounded-full cursor-pointer">3</div>
+<div class="p-1 text-on-surface text-label-md hover:bg-primary/10 rounded-full cursor-pointer">4</div>
+<div class="p-1 text-on-surface text-label-md hover:bg-primary/10 rounded-full cursor-pointer">5</div>
+<div class="p-1 text-on-surface text-label-md hover:bg-primary/10 rounded-full cursor-pointer">6</div>
+<div class="p-1 text-on-surface text-label-md hover:bg-primary/10 rounded-full cursor-pointer">7</div>
+<div class="p-1 text-on-surface text-label-md hover:bg-primary/10 rounded-full cursor-pointer">8</div>
+<div class="p-1 text-on-surface text-label-md hover:bg-primary/10 rounded-full cursor-pointer">9</div>
+<div class="p-1 text-on-surface text-label-md hover:bg-primary/10 rounded-full cursor-pointer">10</div>
+<div class="p-1 text-on-surface text-label-md hover:bg-primary/10 rounded-full cursor-pointer">11</div>
+<div class="p-1 text-on-surface text-label-md hover:bg-primary/10 rounded-full cursor-pointer">12</div>
+<div class="p-1 text-on-surface text-label-md hover:bg-primary/10 rounded-full cursor-pointer">13</div>
+<div class="p-1 text-on-surface text-label-md hover:bg-primary/10 rounded-full cursor-pointer">14</div>
+<div class="p-1 text-on-surface text-label-md hover:bg-primary/10 rounded-full cursor-pointer">15</div>
+<div class="p-1 text-on-surface text-label-md hover:bg-primary/10 rounded-full cursor-pointer">16</div>
+<div class="p-1 text-on-surface text-label-md hover:bg-primary/10 rounded-full cursor-pointer">17</div>
+<div class="p-1 text-on-surface text-label-md hover:bg-primary/10 rounded-full cursor-pointer">18</div>
+<div class="p-1 text-on-surface text-label-md hover:bg-primary/10 rounded-full cursor-pointer">19</div>
+<div class="p-1 text-on-surface text-label-md hover:bg-primary/10 rounded-full cursor-pointer">20</div>
+<div class="p-1 text-on-surface text-label-md hover:bg-primary/10 rounded-full cursor-pointer">21</div>
+<div class="p-1 text-on-surface text-label-md hover:bg-primary/10 rounded-full cursor-pointer">22</div>
+<div class="p-1 text-on-surface text-label-md hover:bg-primary/10 rounded-full cursor-pointer">23</div>
+<div class="p-1 bg-primary text-on-primary text-label-md rounded-full shadow-md font-bold">24</div>
+<div class="p-1 text-on-surface text-label-md hover:bg-primary/10 rounded-full cursor-pointer">25</div>
+<div class="p-1 text-on-surface text-label-md hover:bg-primary/10 rounded-full cursor-pointer">26</div>
+<div class="p-1 text-on-surface text-label-md hover:bg-primary/10 rounded-full cursor-pointer">27</div>
+<div class="p-1 text-on-surface text-label-md hover:bg-primary/10 rounded-full cursor-pointer">28</div>
+</div>
+</div>
+<div class="rounded-xl overflow-hidden relative aspect-[1.87] border border-outline-variant/10 shadow-lg">
+<img class="w-full h-full object-cover grayscale brightness-75 hover:grayscale-0 transition-all duration-700" data-alt="A high-contrast macro photograph showing complex circuit board patterns glowing with soft teal fiber-optic light. The background is a deep, matte slate blue with sharp, pristine white accents representing high-speed data transfer. The lighting is ethereal and atmospheric, perfectly matching the professional dark-themed UI of a modern technology activity dashboard." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpxQTIr-0EkrxuVHaU1PL6JB87E07AlTr0ouCtEvoeFQC4SC6gXEVAoBXuKUeDhj506wfxPKLDJBWEeD5QZwdBvCYLCL5CuR3csW994H_88AozmQwIOai81_isNNVHvu3FrtAzn-0VSKFqaLuPGw2sZ-uaQfxpffjuG5WURyQ-5uPLays39gcBvYApZ0hlzIX0RNtvdRFAoQNuYq-2d39AW4lfZ1GWy8E_KqYCjBGDiBTayQV3Jg0S8fksXIXHTcG9G1yAFsjXPcA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent opacity-60"></div>
+<div class="absolute bottom-base left-base">
+<p class="font-label-md text-label-md text-on-surface">System Health</p>
+<p class="text-[10px] text-primary">Stable 99.8%</p>
+</div>
+</div>
+<div class="flex-1"></div>
+<div class="bg-surface-container-highest p-md rounded-xl space-y-sm">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary" data-icon="auto_awesome">auto_awesome</span>
+<p class="font-label-md text-label-md text-on-surface">Activity Insight</p>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Your peak technical activity usually occurs between 11 AM and 1 PM. Consider scheduling deep work during these hours.</p>
+</div>
+</aside>
+</main>
+</div>
+</body></html>
